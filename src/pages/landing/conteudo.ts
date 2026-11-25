@@ -9,6 +9,10 @@ import {
 import iconeCafe from '../../assets/images/icone-cafe.webp'
 import iconeCarteira from '../../assets/images/icone-carteira.webp'
 import iconeCalendario from '../../assets/images/icone-calendario.webp'
+import fotoAnote from '../../assets/images/passo-anote.webp'
+import fotoOrganize from '../../assets/images/passo-organize.webp'
+import fotoAcompanhe from '../../assets/images/passo-acompanhe.webp'
+import whatsapp3d from '../../assets/images/whatsapp-3d.webp'
 import iconeRaio from '../../assets/icons/hero-raio.svg'
 import iconeCelular from '../../assets/icons/hero-celular.svg'
 import iconeCadeado from '../../assets/icons/hero-cadeado.svg'
@@ -57,20 +61,26 @@ export const cartoes = [
   },
 ]
 
-export const passos = [
+export const passos: { titulo: string; texto: string; foto?: string }[] = [
   {
-    titulo: 'Anote',
+    titulo: 'Gastou? Anote',
+    foto: fotoAnote,
     texto: 'Gastou ou recebeu? Registre em poucos passos.',
   },
   {
-    titulo: 'Organize',
-    texto: 'Escolha a categoria: Alimentação, Transporte, Contas e mais. Quer outra? Crie a sua.',
+    titulo: 'Anotou? Organize',
+    foto: fotoOrganize,
+    texto: 'Escolha a categoria: Alimentação, Transporte, Contas e mais.',
   },
   {
     titulo: 'Acompanhe',
+    foto: fotoAcompanhe,
     texto: 'Saldo, entradas e saídas ficam juntos, sem fórmula e sem planilha.',
   },
 ]
+
+// Imagem 3D do WhatsApp que aparece acima do título do FAQ.
+export const iconeWhatsapp3d = whatsapp3d
 
 export const recursos = [
   {

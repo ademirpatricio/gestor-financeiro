@@ -28,9 +28,9 @@ export function Recursos() {
           <Reveal
             as="h2"
             id="titulo-recursos"
-            className="mb-[48px] max-w-[500px] text-h2 font-bold text-brown_dark"
+            className="mb-[40px] text-h3 font-bold text-brown_dark"
           >
-            O que você encontra aqui no Grana
+            O que você encontra aqui no <span className="text-terracotta">Grana</span>:
           </Reveal>
           <ul className="grid gap-x-[32px] gap-y-[40px] sm:grid-cols-2 lg:gap-y-[56px]">
             {recursos.map(({ icone: Icone, titulo, texto }, i) => (
@@ -40,7 +40,7 @@ export function Recursos() {
                 key={titulo}
                 className="flex items-start gap-[24px]"
               >
-                <span className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full bg-salmon_light text-terracotta">
+                <span className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full bg-salmon/60 text-brown">
                   <Icone size={24} aria-hidden="true" />
                 </span>
                 <div>

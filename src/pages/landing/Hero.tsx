@@ -38,8 +38,7 @@ export function Hero() {
 
           <AvatarStack pessoas={pessoas} total={totalUsuarios} className="mt-[48px]" />
 
-          {/* Tópicos escondidos por enquanto (display: none). */}
-          <ul className="mt-[48px] hidden flex-wrap gap-x-[32px] gap-y-[16px]">
+          <ul className="mt-[32px] flex flex-wrap gap-x-[32px] gap-y-[16px]">
             {destaques.map(({ icone, linhas }) => (
               <li key={linhas[0]} className="flex items-center">
                 <img

@@ -1,7 +1,6 @@
 import bgDark from '../../assets/images/background1.png'
 import cofrePensando from '../../assets/images/cofre-pensando.webp'
 import { Button } from '../../components/Button'
-import { InstagramIcon } from '../../components/InstagramIcon'
 import { Reveal } from '../../components/Reveal'
 import { container } from './estilos'
 import { instagramGrana } from './conteudo'
@@ -31,24 +30,18 @@ export function Cofre() {
           <h2 id="titulo-cofre" className="mb-4 text-h3 font-bold">
             Conheça o <span className="text-rust">Cofre</span>, seu guia por aqui.
           </h2>
-          <p className="max-w-[600px] text-xl text-salmon_light mb-6">
+          <p className="max-w-[600px] text-xl text-salmon_light mb-[32px]">
             O Cofre é um porquinho confiante e prático. É aquele amigo que entende de
             dinheiro e explica sem fazer você se sentir mal. É ele quem dá o tom do
             Grana: papo reto e sem julgamento.
           </p>
-          <div className="mt-[32px]">
-            <p className="mb-[12px] text-small text-salmon_light">
-              Passa lá para acompanhar as novidades do Grana.
-            </p>
-            <Button
-              href={instagramGrana}
-              variant="ghost"
-              aria-label="Siga @grana.malabares no Instagram (abre em outra aba)"
-            >
-              <InstagramIcon size={20} />
-              Siga @grana.malabares
-            </Button>
-          </div>
+          <Button
+            href={instagramGrana}
+            variant="ghost"
+            aria-label="Siga @grana.malabares no Instagram (abre em outra aba)"
+          >
+            Siga o @grana.malabares
+          </Button>
         </Reveal>
       </div>
     </section>
