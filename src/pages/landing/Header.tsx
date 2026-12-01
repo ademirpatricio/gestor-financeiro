@@ -37,11 +37,19 @@ export function Header() {
   return (
     <header ref={areaRef} className="absolute inset-x-0 top-0 z-20">
       <div className={`${container} flex items-center justify-between py-[24px]`}>
-        <Link to="/" aria-label="Grana, página inicial">
-          {/* No celular usa a versão compacta, para sobrar espaço no menu. */}
-          <img src="/logo-mobile-dark.svg" alt="" className="h-[40px] w-auto sm:hidden" />
-          <img src="/logo-dark.svg" alt="Grana" className="hidden h-[40px] w-auto sm:block" />
-        </Link>
+        <div className="flex items-center gap-[10px]">
+          <Link to="/" aria-label="Grana, página inicial">
+            {/* No celular usa a versão compacta, para sobrar espaço no menu. */}
+            <img src="/logo-mobile-dark.svg" alt="" className="h-[40px] w-auto sm:hidden" />
+            <img src="/logo-dark.svg" alt="Grana" className="hidden h-[40px] w-auto sm:block" />
+          </Link>
+          <span
+            title="O Grana está em fase de testes"
+            className="rounded-full border border-salmon/60 px-[8px] py-[3px] text-micro font-bold uppercase tracking-[0.12em] text-salmon"
+          >
+            Beta
+          </span>
+        </div>
 
         <nav aria-label="Acesso" className="flex items-center gap-[12px] sm:gap-[20px]">
           {/* Em telas maiores os links ficam à vista. */}

@@ -57,7 +57,7 @@ export function Termos() {
 
       <Secao titulo="7. Disponibilidade">
         <p>
-          Trabalhamos para o serviço ficar no ar, mas pode haver pausas para manutenção ou falhas.
+          O Grana está em fase beta, em testes. Trabalhamos para o serviço ficar no ar, mas pode haver pausas para manutenção, falhas e mudanças nos recursos.
           Podemos mudar ou encerrar recursos, avisando quando possível.
         </p>
       </Secao>

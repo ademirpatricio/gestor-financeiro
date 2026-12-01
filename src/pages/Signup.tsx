@@ -78,6 +78,9 @@ export function Signup() {
                 <p className="text-[#8A7A70] leading-relaxed">
                   Leva menos de um minuto. Depois é só começar a organizar sua grana.
                 </p>
+                <p className="text-small text-[#8A7A70] mt-2">
+                  O Grana está em fase beta, em testes. Pode ter ajustes e novidades no caminho.
+                </p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
