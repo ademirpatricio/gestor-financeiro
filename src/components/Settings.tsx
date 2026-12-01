@@ -1,11 +1,15 @@
 import { FormEvent, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { baixarDadosJson, baixarLancamentosCsv } from '../utils/exportarDados'
+import { SENHA_MINIMA, erroSenhaCurta } from '../utils/senha'
 
 interface Props {
   onResetAll: () => Promise<void>
 }
 
 const CONFIRM_WORD = 'ZERAR'
+const DELETE_WORD = 'EXCLUIR'
 
 const inputClass =
   'w-full border border-[#E2D9D0] rounded px-3 py-2.5 text-[#2D1F17] bg-[#FBF8F5] focus:outline-none focus:ring-2 focus:ring-[#8A9B6A]/40'
@@ -25,7 +29,7 @@ function Message({ feedback }: { feedback: Feedback }) {
 }
 
 export function Settings({ onResetAll }: Props) {
-  const { session, updateName, updatePassword } = useAuth()
+  const { session, updateName, updatePassword, deleteAccount } = useAuth()
   const email = session?.user.email ?? ''
   const currentName = (session?.user.user_metadata?.name as string | undefined) ?? ''
 
@@ -44,6 +48,43 @@ export function Settings({ onResetAll }: Props) {
   const [confirmText, setConfirmText] = useState('')
   const [resetting, setResetting] = useState(false)
   const [resetFeedback, setResetFeedback] = useState<Feedback>(null)
+
+  const [exporting, setExporting] = useState<'json' | 'csv' | null>(null)
+  const [exportFeedback, setExportFeedback] = useState<Feedback>(null)
+
+  const [deleteText, setDeleteText] = useState('')
+  const [deleting, setDeleting] = useState(false)
+  const [deleteFeedback, setDeleteFeedback] = useState<Feedback>(null)
+
+  async function handleExport(formato: 'json' | 'csv') {
+    if (!session) return
+    setExporting(formato)
+    setExportFeedback(null)
+    try {
+      if (formato === 'json') await baixarDadosJson(session.user)
+      else await baixarLancamentosCsv()
+      setExportFeedback({ kind: 'ok', text: 'Pronto. O arquivo foi baixado.' })
+    } catch {
+      setExportFeedback({ kind: 'error', text: 'Não deu para gerar o arquivo agora. Tente de novo.' })
+    } finally {
+      setExporting(null)
+    }
+  }
+
+  async function handleDeleteAccount(e: FormEvent) {
+    e.preventDefault()
+    if (deleteText !== DELETE_WORD) return
+    setDeleting(true)
+    setDeleteFeedback(null)
+    try {
+      await deleteAccount()
+      window.alert('Sua conta e seus dados foram excluídos.')
+      window.location.assign('/')
+    } catch (err) {
+      setDeleteFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Não deu para excluir a conta.' })
+      setDeleting(false)
+    }
+  }
 
   async function handleName(e: FormEvent) {
     e.preventDefault()
@@ -67,8 +108,8 @@ export function Settings({ onResetAll }: Props) {
   async function handlePassword(e: FormEvent) {
     e.preventDefault()
     setPasswordFeedback(null)
-    if (password.length < 6) {
-      setPasswordFeedback({ kind: 'error', text: 'A senha precisa ter pelo menos 6 caracteres.' })
+    if (password.length < SENHA_MINIMA) {
+      setPasswordFeedback({ kind: 'error', text: erroSenhaCurta })
       return
     }
     if (password !== confirm) {
@@ -172,6 +213,39 @@ export function Settings({ onResetAll }: Props) {
         <Message feedback={passwordFeedback} />
       </form>
 
+      <section className={cardClass}>
+        <h3 className="font-semibold text-[#2D1F17] mb-1">Seus dados</h3>
+        <p className="text-[#8A7A70] mb-4 leading-relaxed">
+          Baixe uma cópia do que o Grana guarda sobre você. O arquivo completo (JSON) traz conta,
+          categorias e lançamentos. O CSV abre direto no Excel. Veja também a{' '}
+          <Link to="/privacidade" className="underline" style={{ color: '#5A6B3A' }}>
+            Política de Privacidade
+          </Link>
+          .
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => handleExport('json')}
+            disabled={exporting !== null}
+            className="px-5 py-2.5 rounded font-semibold text-white transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+            style={{ backgroundColor: '#5A6B3A' }}
+          >
+            {exporting === 'json' ? 'Gerando...' : 'Baixar tudo (JSON)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExport('csv')}
+            disabled={exporting !== null}
+            className="px-5 py-2.5 rounded font-semibold transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed border"
+            style={{ borderColor: '#5A6B3A', color: '#5A6B3A' }}
+          >
+            {exporting === 'csv' ? 'Gerando...' : 'Baixar lançamentos (CSV)'}
+          </button>
+        </div>
+        <Message feedback={exportFeedback} />
+      </section>
+
       <form onSubmit={handleReset} className={`${cardClass} border-[#C4604A]/50`}>
         <h3 className="font-semibold mb-1" style={{ color: '#C4604A' }}>Começar do zero</h3>
         <p className="text-[#8A7A70] mb-4 leading-relaxed">
@@ -197,6 +271,34 @@ export function Settings({ onResetAll }: Props) {
           {resetting ? 'Apagando...' : 'Apagar todas as movimentações'}
         </button>
         <Message feedback={resetFeedback} />
+      </form>
+
+      <form onSubmit={handleDeleteAccount} className={`${cardClass} border-[#C4604A]/50`}>
+        <h3 className="font-semibold mb-1" style={{ color: '#C4604A' }}>Excluir minha conta</h3>
+        <p className="text-[#8A7A70] mb-4 leading-relaxed">
+          Apaga sua conta e todos os seus dados na hora: lançamentos, categorias e cadastro.
+          Seu e-mail também sai da nossa lista de contatos. Não dá para desfazer. Se quiser,
+          baixe seus dados antes.
+        </p>
+        <label className={labelClass} htmlFor="settings-delete">
+          Digite {DELETE_WORD} para liberar o botão
+        </label>
+        <input
+          id="settings-delete"
+          className={`${inputClass} mb-4`}
+          value={deleteText}
+          onChange={(e) => setDeleteText(e.target.value)}
+          autoComplete="off"
+        />
+        <button
+          type="submit"
+          disabled={deleting || deleteText !== DELETE_WORD}
+          className="px-5 py-2.5 rounded font-semibold text-white transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+          style={{ backgroundColor: '#C4604A' }}
+        >
+          {deleting ? 'Excluindo...' : 'Excluir minha conta'}
+        </button>
+        <Message feedback={deleteFeedback} />
       </form>
     </div>
   )

@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthShell } from '../components/AuthShell'
 import { useAuth } from '../hooks/useAuth'
+import { SENHA_MINIMA, dicaSenha, erroSenhaCurta } from '../utils/senha'
 
 const inputClass =
   'w-full border border-[#E2D9D0] rounded px-4 py-2.5 bg-white text-[#2D1F17] focus:outline-none focus:ring-2 focus:ring-[#8A9B6A]/40 focus:border-[#8A9B6A] transition-colors'
@@ -40,8 +41,8 @@ export function ResetPassword() {
     e.preventDefault()
     setError('')
 
-    if (password.length < 6) {
-      setError('A senha precisa ter pelo menos 6 caracteres.')
+    if (password.length < SENHA_MINIMA) {
+      setError(erroSenhaCurta)
       return
     }
     if (password !== confirm) {
@@ -76,7 +77,7 @@ export function ResetPassword() {
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Mínimo de 6 caracteres"
+              placeholder={dicaSenha}
               required
               autoComplete="new-password"
               className={`${inputClass} pr-16`}

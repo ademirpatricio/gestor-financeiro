@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { FunctionsHttpError } from '@supabase/supabase-js'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
+import { versaoTermos } from '../pages/legal/controlador'
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null)
@@ -24,12 +26,13 @@ export function useAuth() {
     if (error) throw error
   }
 
+  // O banco registra o aceite (com a hora do servidor) a partir de termos_versao.
   // Devolve true se já entrou direto, false se o projeto pede confirmação por e-mail.
   async function signUp(name: string, email: string, password: string) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { name }, emailRedirectTo: window.location.origin },
+      options: { data: { name, termos_versao: versaoTermos }, emailRedirectTo: window.location.origin },
     })
     if (error) throw error
     return Boolean(data.session)
@@ -53,9 +56,22 @@ export function useAuth() {
     if (error) throw error
   }
 
+  // Apaga a conta e todos os dados, pelo servidor. Depois sai do app.
+  async function deleteAccount() {
+    const { error } = await supabase.functions.invoke('excluir-conta', { method: 'POST' })
+    if (error) {
+      if (error instanceof FunctionsHttpError) {
+        const corpo = await error.context.json().catch(() => null)
+        throw new Error(corpo?.erro ?? 'Não deu para excluir a conta agora.')
+      }
+      throw new Error('Não deu para excluir a conta agora.')
+    }
+    await supabase.auth.signOut({ scope: 'local' })
+  }
+
   async function signOut() {
     await supabase.auth.signOut()
   }
 
-  return { session, loading, signIn, signUp, signOut, updateName, updatePassword, sendPasswordReset }
+  return { session, loading, signIn, signUp, signOut, updateName, updatePassword, sendPasswordReset, deleteAccount }
 }

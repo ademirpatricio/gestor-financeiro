@@ -13,7 +13,11 @@ type Props = {
   className?: string
   children: ReactNode
   'aria-label'?: string
-} & ({ to: string; href?: never } | { href: string; to?: never })
+} & (
+  | { to: string; href?: never; onClick?: never }
+  | { href: string; to?: never; onClick?: never }
+  | { onClick: () => void; to?: never; href?: never }
+)
 
 // Medidas em px. Sem valores do Figma, escolhi estes. Ajuste aqui se o design pedir outros.
 const base =
@@ -34,6 +38,7 @@ const sizes: Record<Size, string> = {
 /**
  * Botão em forma de link. Com `to` vai para uma página do app.
  * Com `href` abre um endereço de fora em outra aba.
+ * Com `onClick` vira um botão que executa uma ação, sem sair da página.
  */
 export function Button({
   variant = 'primary',
@@ -43,10 +48,19 @@ export function Button({
   children,
   to,
   href,
+  onClick,
   ...rest
 }: Props) {
   const largura = fullMobile && size !== 'sm' ? 'w-full sm:w-auto' : ''
   const classes = `${base} ${sizes[size]} ${largura} ${variants[variant]} ${className}`.trim()
+
+  if (onClick !== undefined) {
+    return (
+      <button type="button" onClick={onClick} className={classes} {...rest}>
+        {children}
+      </button>
+    )
+  }
 
   if (to !== undefined) {
     return (

@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import bgLight from '../assets/images/background2.png'
+import { SENHA_MINIMA, dicaSenha, erroSenhaCurta } from '../utils/senha'
 
 const inputClass =
   'w-full border border-[#E2D9D0] rounded px-4 py-2.5 bg-white text-[#2D1F17] focus:outline-none focus:ring-2 focus:ring-[#8A9B6A]/40 focus:border-[#8A9B6A] transition-colors'
@@ -17,6 +18,7 @@ export function Signup() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [needsConfirmation, setNeedsConfirmation] = useState(false)
+  const [aceito, setAceito] = useState(false)
 
   if (loading) return null
   if (session) return <Navigate to="/" replace />
@@ -25,12 +27,16 @@ export function Signup() {
     e.preventDefault()
     setError('')
 
-    if (password.length < 6) {
-      setError('A senha precisa ter pelo menos 6 caracteres.')
+    if (password.length < SENHA_MINIMA) {
+      setError(erroSenhaCurta)
       return
     }
     if (password !== confirm) {
       setError('As senhas não são iguais.')
+      return
+    }
+    if (!aceito) {
+      setError('Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.')
       return
     }
 
@@ -111,7 +117,7 @@ export function Signup() {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Mínimo de 6 caracteres"
+                      placeholder={dicaSenha}
                       required
                       autoComplete="new-password"
                       className={`${inputClass} pr-16`}
@@ -137,6 +143,28 @@ export function Signup() {
                     autoComplete="new-password"
                     className={inputClass}
                   />
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <input
+                    id="signup-termos"
+                    type="checkbox"
+                    checked={aceito}
+                    onChange={(e) => setAceito(e.target.checked)}
+                    required
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#5A6B3A]"
+                  />
+                  <label htmlFor="signup-termos" className="text-small leading-snug text-[#8A7A70]">
+                    Tenho 18 anos ou mais e li e aceito os{' '}
+                    <Link to="/termos" target="_blank" className="underline" style={{ color: '#5A6B3A' }}>
+                      Termos de Uso
+                    </Link>{' '}
+                    e a{' '}
+                    <Link to="/privacidade" target="_blank" className="underline" style={{ color: '#5A6B3A' }}>
+                      Política de Privacidade
+                    </Link>
+                    .
+                  </label>
                 </div>
 
                 {error && <p style={{ color: '#C4604A' }} role="alert">{error}</p>}

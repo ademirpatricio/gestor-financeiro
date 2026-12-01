@@ -14,5 +14,11 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (!session) return <Navigate to="/login" replace />
 
-  return <>{children}</>
+  // Esconde todo o conteúdo do app nas gravações do Microsoft Clarity (valores, descrições e nomes).
+  // "contents" faz a div não criar caixa, então o layout não muda.
+  return (
+    <div data-clarity-mask="true" className="contents">
+      {children}
+    </div>
+  )
 }

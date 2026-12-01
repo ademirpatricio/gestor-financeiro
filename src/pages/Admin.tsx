@@ -18,7 +18,8 @@ export function Admin() {
   if (!isAdmin) return <Navigate to="/" replace />
 
   return (
-    <div className="min-h-screen bg-white">
+    // data-clarity-mask: esconde nomes e e-mails das gravações do Clarity.
+    <div data-clarity-mask="true" className="min-h-screen bg-white">
       <div className="max-w-[1000px] mx-auto px-6 py-10">
 
         <div className="flex items-center justify-between mb-8">
