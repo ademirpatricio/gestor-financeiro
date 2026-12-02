@@ -7,7 +7,7 @@ export const controlador = {
   email: 'suporte@malabares.com.br',
 }
 
-export const atualizadoEm = '1 de dezembro de 2026'
+export const atualizadoEm = '2 de dezembro de 2026'
 
 // Versão dos textos que o usuário aceita no cadastro. Mude junto com atualizadoEm quando os textos mudarem.
-export const versaoTermos = '2026-12-01'
+export const versaoTermos = '2026-12-02'

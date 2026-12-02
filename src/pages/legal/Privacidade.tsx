@@ -68,8 +68,14 @@ export function Privacidade() {
       <Secao titulo="5. Por quanto tempo guardamos">
         <p>
           Guardamos seus dados enquanto sua conta existir. Se você pedir a exclusão, apagamos a
-          conta, os lançamentos, as categorias e seu contato no serviço de e-mail. Cópias de
-          segurança do banco podem manter os dados por um período curto, até serem substituídas.
+          conta, os lançamentos, as categorias e seu contato no serviço de e-mail. Os dados
+          apagados não ficam em cópias de segurança do banco. Você pode baixar uma cópia dos seus
+          dados em Configurações, a qualquer momento.
+        </p>
+        <p>
+          Se você aceitar a análise de uso, o Clarity guarda as gravações de tela por 30 dias e os
+          dados de cliques e mapas de calor por até 13 meses, conforme as regras do próprio
+          serviço.
         </p>
         <p>
           Podemos guardar o mínimo necessário para cumprir obrigações legais ou nos defender em

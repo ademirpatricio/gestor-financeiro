@@ -60,6 +60,11 @@ export function Termos() {
           O Grana está em fase beta, em testes. Trabalhamos para o serviço ficar no ar, mas pode haver pausas para manutenção, falhas e mudanças nos recursos.
           Podemos mudar ou encerrar recursos, avisando quando possível.
         </p>
+        <p>
+          Por ser um serviço gratuito em beta, não mantemos cópias de segurança do banco de dados.
+          Se houver uma falha grave, seus dados podem ser perdidos. Baixe uma cópia dos seus dados
+          em Configurações de tempos em tempos.
+        </p>
       </Secao>
 
       <Secao titulo="8. Seus dados e a privacidade">
