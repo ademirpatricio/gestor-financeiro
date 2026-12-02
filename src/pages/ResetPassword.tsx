@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { AuthShell } from '../components/AuthShell'
 import { useAuth } from '../hooks/useAuth'
 import { SENHA_MINIMA, dicaSenha, erroSenhaCurta } from '../utils/senha'
+import { mensagemDeErro } from '../utils/erros'
 
 const inputClass =
   'w-full border border-[#E2D9D0] rounded px-4 py-2.5 bg-white text-[#2D1F17] focus:outline-none focus:ring-2 focus:ring-[#8A9B6A]/40 focus:border-[#8A9B6A] transition-colors'
@@ -55,7 +56,7 @@ export function ResetPassword() {
       await updatePassword(password)
       navigate('/', { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Não deu para salvar a nova senha.')
+      setError(mensagemDeErro(err, 'Não deu para salvar a nova senha.'))
     } finally {
       setSubmitting(false)
     }

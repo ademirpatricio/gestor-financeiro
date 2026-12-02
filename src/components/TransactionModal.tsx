@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import type { Category, Transaction, TransactionType } from '../types'
 import { maskMoneyInput, parseMoney } from '../utils/money'
+import { mensagemDeErro } from '../utils/erros'
 
 interface Props {
   open: boolean
@@ -78,7 +79,7 @@ export function TransactionModal({ open, onClose, onSave, categories, initial }:
       })
       onClose()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao salvar.')
+      setError(mensagemDeErro(err, 'Erro ao salvar.'))
     } finally {
       setSaving(false)
     }

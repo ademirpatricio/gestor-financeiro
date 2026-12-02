@@ -3,6 +3,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { versaoTermos } from '../pages/legal/controlador'
+import { ErroAmigavel } from '../utils/erros'
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null)
@@ -62,9 +63,9 @@ export function useAuth() {
     if (error) {
       if (error instanceof FunctionsHttpError) {
         const corpo = await error.context.json().catch(() => null)
-        throw new Error(corpo?.erro ?? 'Não deu para excluir a conta agora.')
+        throw new ErroAmigavel(corpo?.erro ?? 'Não deu para excluir a conta agora.')
       }
-      throw new Error('Não deu para excluir a conta agora.')
+      throw new ErroAmigavel('Não deu para excluir a conta agora.')
     }
     await supabase.auth.signOut({ scope: 'local' })
   }

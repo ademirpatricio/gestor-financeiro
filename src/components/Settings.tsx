@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { baixarDadosJson, baixarLancamentosCsv } from '../utils/exportarDados'
 import { SENHA_MINIMA, erroSenhaCurta } from '../utils/senha'
+import { mensagemDeErro } from '../utils/erros'
 
 interface Props {
   onResetAll: () => Promise<void>
@@ -81,7 +82,7 @@ export function Settings({ onResetAll }: Props) {
       window.alert('Sua conta e seus dados foram excluídos.')
       window.location.assign('/')
     } catch (err) {
-      setDeleteFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Não deu para excluir a conta.' })
+      setDeleteFeedback({ kind: 'error', text: mensagemDeErro(err, 'Não deu para excluir a conta.') })
       setDeleting(false)
     }
   }
@@ -99,7 +100,7 @@ export function Settings({ onResetAll }: Props) {
       await updateName(clean)
       setNameFeedback({ kind: 'ok', text: 'Nome atualizado.' })
     } catch (err) {
-      setNameFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Não deu para salvar o nome.' })
+      setNameFeedback({ kind: 'error', text: mensagemDeErro(err, 'Não deu para salvar o nome.') })
     } finally {
       setSavingName(false)
     }
@@ -123,7 +124,7 @@ export function Settings({ onResetAll }: Props) {
       setConfirm('')
       setPasswordFeedback({ kind: 'ok', text: 'Senha alterada.' })
     } catch (err) {
-      setPasswordFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Não deu para alterar a senha.' })
+      setPasswordFeedback({ kind: 'error', text: mensagemDeErro(err, 'Não deu para alterar a senha.') })
     } finally {
       setSavingPassword(false)
     }
@@ -139,7 +140,7 @@ export function Settings({ onResetAll }: Props) {
       setConfirmText('')
       setResetFeedback({ kind: 'ok', text: 'Pronto. Sua conta está zerada.' })
     } catch (err) {
-      setResetFeedback({ kind: 'error', text: err instanceof Error ? err.message : 'Não deu para apagar as movimentações.' })
+      setResetFeedback({ kind: 'error', text: mensagemDeErro(err, 'Não deu para apagar as movimentações.') })
     } finally {
       setResetting(false)
     }

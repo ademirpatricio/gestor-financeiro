@@ -1,3 +1,4 @@
+import { mensagemDeErro } from '../utils/erros'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 
@@ -22,7 +23,7 @@ export function useAdminUsers(enabled: boolean) {
 
     supabase.rpc('admin_users').then(({ data, error }) => {
       if (cancelled) return
-      if (error) setError(error.message)
+      if (error) setError(mensagemDeErro(error, 'Não deu para carregar os usuários.'))
       else setUsers((data ?? []) as AdminUser[])
       setLoading(false)
     })

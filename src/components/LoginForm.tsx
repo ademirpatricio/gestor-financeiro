@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { FormField } from './FormField'
+import { mensagemDeErro } from '../utils/erros'
 
 type LoginFormProps = {
   onSubmit: (email: string, password: string) => Promise<void>
@@ -21,7 +22,7 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
     try {
       await onSubmit(email, password)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao entrar.')
+      setError(mensagemDeErro(err, 'Erro ao entrar.'))
     } finally {
       setSubmitting(false)
     }

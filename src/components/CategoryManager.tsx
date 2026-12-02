@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { SquarePen, Trash2 } from 'lucide-react'
 import type { Category, TransactionType } from '../types'
 import { CategoryIcon, ICON_LIST } from '../utils/categoryIcons'
+import { mensagemDeErro } from '../utils/erros'
 
 interface Props {
   categories: Category[]
@@ -74,7 +75,7 @@ export function CategoryManager({ categories, onAdd, onDelete, onUpdate }: Props
       setIcon(null)
       setShowIconPicker(false)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao adicionar categoria.')
+      setError(mensagemDeErro(err, 'Erro ao adicionar categoria.'))
     } finally {
       setSaving(false)
     }
@@ -101,7 +102,7 @@ export function CategoryManager({ categories, onAdd, onDelete, onUpdate }: Props
       setEditingId(null)
       setShowEditIconPicker(false)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Não deu para salvar a categoria.')
+      setError(mensagemDeErro(err, 'Não deu para salvar a categoria.'))
     } finally {
       setEditSaving(false)
     }

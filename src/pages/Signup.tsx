@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import bgLight from '../assets/images/background2.png'
 import { SENHA_MINIMA, dicaSenha, erroSenhaCurta } from '../utils/senha'
+import { mensagemDeErro } from '../utils/erros'
 
 const inputClass =
   'w-full border border-[#E2D9D0] rounded px-4 py-2.5 bg-white text-[#2D1F17] focus:outline-none focus:ring-2 focus:ring-[#8A9B6A]/40 focus:border-[#8A9B6A] transition-colors'
@@ -46,7 +47,7 @@ export function Signup() {
       // Sem sessão = o projeto exige confirmar o e-mail antes de entrar.
       if (!hasSession) setNeedsConfirmation(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Não deu para criar a conta.')
+      setError(mensagemDeErro(err, 'Não deu para criar a conta.'))
     } finally {
       setSubmitting(false)
     }

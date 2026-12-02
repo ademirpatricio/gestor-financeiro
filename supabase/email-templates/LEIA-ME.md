@@ -11,7 +11,11 @@ Authentication > Emails > Templates
 Cole o conteúdo do arquivo no campo de corpo (HTML) e o assunto no campo Subject.
 As variáveis `{{ .ConfirmationURL }}` e `{{ .Data.name }}` são do próprio Supabase.
 
-## Os dois enviados por função nossa (ainda a criar)
+## Boas-vindas: enviado pela função enviar-boas-vindas
+Usa o template `grana-boas-vindas` do Resend (alias). Um gatilho no banco chama a função quando a conta nasce confirmada.
+Código em `supabase/functions/enviar-boas-vindas/`. Controle de envio único na tabela `emails_enviados`.
+
+## Os dois enviados por função nossa (o de lembrete ainda a criar)
 | Arquivo | Quando |
 |---|---|
 | `boas-vindas.html` | Depois que a pessoa confirma o e-mail |
